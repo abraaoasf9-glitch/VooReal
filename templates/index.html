@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VooReal - Ofertas Reais</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 15px;
+}
+h1 {
+    color: #003366;
+    text-align: center;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+button {
+    padding: 10px;
+    border: none;
+    background: #003366;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+}
+.oferta {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+.preco {
+    color: green;
+    font-size: 18px;
+    font-weight: bold;
+}
+a {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    background: #28a745;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✈️🚢 VooReal</h1>
+
+<div class="buttons">
+  <button onclick="carregar('Passagem Aérea')">✈️ Passagens</button>
+  <button onclick="carregar('Cruzeiro')">🚢 Cruzeiros</button>
+</div>
+
+<div id="ofertas"></div>
+
+<script>
+function carregar(tipo) {
+    fetch("/ofertas")
+        .then(res => res.json())
+        .then(dados => {
+            const div = document.getElementById("ofertas");
+            div.innerHTML = "";
+
+            dados.filter(o => o.tipo === tipo)
+                 .forEach(oferta => {
+                    div.innerHTML += `
+                      <div class="oferta">
+                        <h3>${oferta.origem} → ${oferta.destino}</h3>
+                        <p><b>Companhia:</b> ${oferta.companhia}</p>
+                        <p><b>Data:</b> ${oferta.data}</p>
+                        <p><b>Duração:</b> ${oferta.duracao}</p>
+                        <p><s>R$ ${oferta.preco_original}</s></p>
+                        <p class="preco">R$ ${oferta.preco_atual} (${oferta.desconto})</p>
+                        <a href="${oferta.link}" target="_blank">Ver oferta oficial</a>
+                      </div>
+                    `;
+                 });
+        });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+  {
+    "tipo": "Passagem Aérea",
+    "origem": "São Paulo",
+    "destino": "Salvador",
+    "companhia": "LATAM",
+    "data": "15/03/2026",
+    "preco_original": 1200,
+    "preco_atual": 399,
+    "duracao": "2h10",
+    "link": "https://www.latam.com"
+  },
+  {
+    "tipo": "Cruzeiro",
+    "origem": "Santos",
+    "destino": "Buenos Aires",
+    "companhia": "MSC Cruzeiros",
+    "data": "10/01/2026",
+    "preco_original": 5000,
+    "preco_atual": 2100,
+    "duracao": "7 noites",
+    "link": "https://www.msccruzeiros.com.br"
+  }
+]
